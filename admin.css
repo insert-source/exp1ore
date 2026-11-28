@@ -8,3 +8,5 @@
 
 .private-attachment{display:grid;gap:8px}.private-attachment img,.document-preview img{max-width:100%;max-height:320px;object-fit:contain}.private-attachment img[hidden]{display:none}
 .result-card{border:1px solid #39474b;padding:14px;margin:12px 0;border-radius:4px}.result-card h3{display:inline-block;margin-right:12px}.result-card textarea{min-height:110px}.result-card summary{cursor:pointer;padding:10px 0}.result-card details .fields{margin-top:8px}
+
+.range-field{display:grid;gap:5px;min-width:0}.range-inputs{display:flex;align-items:center;gap:8px;white-space:nowrap}.range-inputs input{flex:1;min-width:0;width:0}.range-field small,.fields label small{display:block;color:var(--muted,#91a4a7);font-size:11px}.fields label[hidden]{display:none!important}
