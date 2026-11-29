@@ -11,3 +11,5 @@ V20: strengthened erosion palette, map background, panel borders, and independen
 
 V22: run location-badges.sql BEFORE replacing JS/CSS. Map badges on both pages. Existing config.js unchanged.
 V23: import confirmation always visible; validation status shown inline.
+
+V24: ITEMS / STORE selection and bulk deletion controls. Existing database constraints apply.

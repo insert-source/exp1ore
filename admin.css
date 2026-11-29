@@ -14,3 +14,4 @@
 
 .store-sort-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;border-bottom:1px solid var(--line)}.store-sort-row span:nth-child(2){flex:1;min-width:160px}
 .import-footer{position:sticky;top:0;z-index:3;background:var(--panel);padding:10px 0;border-bottom:1px solid var(--line);margin:8px 0}.import-footer p{margin:0 0 8px;white-space:normal;overflow-wrap:anywhere}.import-footer button{min-width:120px}.import-footer button:disabled{opacity:.45;cursor:not-allowed}
+.catalog-delete-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:12px 0}.catalog-delete-bar label{display:flex;align-items:center;gap:5px}.catalog-delete-bar input[type=checkbox],input.catalog-check{width:auto;flex:none}.catalog-delete-bar button:disabled{opacity:.45;cursor:not-allowed}
