@@ -1,3 +1,4 @@
+const documentNumberOrder=(a,b)=>String(a.document_code??'').localeCompare(String(b.document_code??''),'en',{numeric:true,sensitivity:'base'})||String(a.id??'').localeCompare(String(b.id??''));
 // Read OOXML directly, independent of XML namespace prefixes and ExcelJS.
 async function readImportSheet(buffer){
  const bytes=new Uint8Array(buffer), dv=new DataView(buffer), u16=p=>dv.getUint16(p,true),u32=p=>dv.getUint32(p,true), dec=new TextDecoder();
@@ -164,7 +165,7 @@ async function alertPanel(players){
 }
 
 async function documentPanel(){
- const players=await rpc('admin_get_players'), rows=await rpc('admin_get_documents');
+ const players=await rpc('admin_get_players'), rows=(await rpc('admin_get_documents')).sort(documentNumberOrder);
  const p=panel('DOCUMENT MANAGEMENT');
  p.append(button('+ 문서 등록',()=>documentEditor(null,players)),button('엑셀 일괄 등록',()=>openImport('documents')));
  grid(p,rows.filter(dayMatch),[[catalogDeleteControls(p,'documents',rows.filter(dayMatch)),'선택'],['document_code','번호'],['title','제목'],['security_level','등급'],['visibility','공개 방식'],['access_type','권한 유지'],['unlocked_count','영구 해금'],['is_active','활성']],(r,td)=>{
