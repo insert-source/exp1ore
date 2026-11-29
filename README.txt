@@ -13,3 +13,7 @@ V22: run location-badges.sql BEFORE replacing JS/CSS. Map badges on both pages. 
 V23: import confirmation always visible; validation status shown inline.
 
 V24: ITEMS / STORE selection and bulk deletion controls. Existing database constraints apply.
+
+V29: execute v29.sql; replace admin.js and admin.css. Reorder only with all DAY and empty search.
+
+V30: V29 적용 후 v30.sql 실행, admin.js 교체 (통합 ZIP 포함). 기존 범위는 assigned_days가 NULL일 때 그대로 적용. DAY 배치에서 교체/추가/제거 가능. 공통은 7일 전체, 미배치는 빈 배열. 자동 일정 OFF에서는 기존처럼 일차 제한 미적용. 장소 체크는 장소만 선택, 하위 적용 체크로 일괄 배치. DAY 전용 삭제/덮어쓰기는 해당 일차에만 배치된 결과만 삭제하며 다중 일차 결과는 보존. 기존 개방/폐쇄 입력은 미배치 배열이 아닌 기존 범위 방식용이며 명시 배치 이후에는 DAY 배치로 수정. 장소 정렬은 지도 좌표와 무관. SQL 및 브라우저 실환경 미검증.
