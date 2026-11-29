@@ -271,8 +271,8 @@ function storeDayDialog(ids){if(!ids.length)throw Error('상품을 선택하세�
 
 async function endingPanel(){
  const state=await rpc('admin_get_ending'),p=panel('FINAL ENDING');
- p.insertAdjacentHTML('beforeend',`<p>현재 상태: ${state.published?'공개 중':'비공개'}</p><label>엔딩 선택<select id="endingChoice"><option value="destroy">A. 발생핵 파괴</option><option value="preserve">B. 발생핵 존치</option></select></label><label>제목<input id="endingTitle"></label><label>엔딩 지문<textarea id="endingContent" rows="12"></textarea></label>`);
- $('endingChoice').value=state.ending||'destroy';$('endingTitle').value=state.title;$('endingContent').value=state.content;
- const save=async published=>{await rpc('admin_set_ending',{p_ending:$('endingChoice').value,p_title:$('endingTitle').value,p_content:$('endingContent').value,p_published:published});toast(published?'엔딩 공개 완료':'비공개 저장 완료');await render()};
+ p.insertAdjacentHTML('beforeend',`<p>현재 상태: ${state.published?'공개 중':'비공개'}</p><label>엔딩 선택<select id="endingChoice"><option value="destroy">A. 발생핵 파괴</option><option value="preserve">B. 발생핵 존치</option></select></label><label>엔딩 지문<textarea id="endingContent" rows="12"></textarea></label>`);
+ $('endingChoice').value=state.ending||'destroy';$('endingContent').value=state.content;
+ const save=async published=>{await rpc('admin_set_ending',{p_ending:$('endingChoice').value,p_title:$('endingChoice').value==='destroy'?'신의 두 번째 죽음':'태초의 다음 날',p_content:$('endingContent').value,p_published:published});toast(published?'엔딩 공개 완료':'비공개 저장 완료');await render()};
  p.append(button('비공개 저장 / 공개 취소',async()=>{if(!state.published||confirm('엔딩 공개를 취소할까요?'))await save(false)}),button('엔딩 공개',async()=>{if(confirm('선택한 엔딩을 모든 연구원에게 공개할까요?'))await save(true)}));
 }

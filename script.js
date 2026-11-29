@@ -105,7 +105,7 @@ async function pollEnding(){
   if(key===endingSeen)return;
   endingDialog.dataset.ending=d.ending;
   endingDialog.querySelector('.ending-number').textContent=d.ending==='destroy'?'THE SECOND DEATH OF GOD':'THE DAY AFTER GENESIS';
-  $('endingHeading').textContent=d.title;
+  $('endingHeading').textContent=d.ending==='destroy'?'신의 두 번째 죽음':'태초의 다음 날';
   endingDialog.querySelector('.ending-content').textContent=d.content;
   if(!endingDialog.open)endingDialog.showModal();
   endingSeen=key;
