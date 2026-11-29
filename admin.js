@@ -165,21 +165,28 @@ async function alertPanel(players){
 }
 
 async function documentPanel(){
- const players=await rpc('admin_get_players'), raw=await allImportRows('documents'), orders=new Map(raw.map(d=>[d.id,d.sort_order]));
- const rows=(await rpc('admin_get_documents')).map(d=>({...d,sort_order:orders.get(d.id)})).sort((a,b)=>Number(a.sort_order??0)-Number(b.sort_order??0)||documentNumberOrder(a,b));
- const visible=rows.filter(dayMatch), reorderEnabled=dayView==='all'&&visible.length===rows.length&&rows.length===raw.length;
+ const players=await rpc('admin_get_players'), raw=await allImportRows('documents'), orders=new Map(raw.map(d=>[d.id,d]));
+ const full=[...raw].sort((a,b)=>Number(a.sort_order??0)-Number(b.sort_order??0)||documentNumberOrder(a,b));
+ const rows=(await rpc('admin_get_documents')).map(d=>({...orders.get(d.id),...d,sort_order:orders.get(d.id)?.sort_order})).sort((a,b)=>Number(a.sort_order??0)-Number(b.sort_order??0)||documentNumberOrder(a,b));
+ const visible=rows.filter(dayMatch), reorderEnabled=visible.length>1&&visible.every(d=>orders.has(d.id));
  let dragged=null;
- async function moveDocument(from,to,after=false){if(!reorderEnabled||from===to)return;const ids=rows.map(d=>d.id);const index=ids.indexOf(from);if(index<0||!ids.includes(to))return;ids.splice(index,1);ids.splice(ids.indexOf(to)+(after?1:0),0,from);await rpc('admin_reorder_documents',{p_ids:ids});toast('문서 순서 저장 완료');await render();}
- function handle(r){const box=document.createElement('div');box.className='doc-reorder';if(!reorderEnabled){box.textContent='—';return box;}const grip=document.createElement('span');grip.textContent='⠿';grip.className='doc-grip';grip.draggable=true;grip.title='드래그하여 순서 변경';grip.ondragstart=e=>{dragged=r.id;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',r.id)};grip.ondragend=()=>{dragged=null;p.querySelectorAll('.doc-drop').forEach(el=>el.classList.remove('doc-drop'))};const idx=rows.indexOf(r);const up=button('↑',()=>moveDocument(r.id,rows[idx-1].id));const down=button('↓',()=>moveDocument(r.id,rows[idx+1].id,true));up.disabled=idx===0;down.disabled=idx===rows.length-1;up.title='위로 이동';down.title='아래로 이동';box.append(grip,up,down);return box;}
+ async function moveDocument(from,to,after=false){if(!reorderEnabled||from===to)return;const ids=visible.map(d=>d.id);const index=ids.indexOf(from);if(index<0||!ids.includes(to))return;ids.splice(index,1);ids.splice(ids.indexOf(to)+(after?1:0),0,from);const subset=new Set(ids);let k=0;const complete=full.map(d=>subset.has(d.id)?ids[k++]:d.id);await rpc('admin_reorder_documents',{p_ids:complete});toast('문서 순서 저장 완료');await render();}
+ function handle(r){const box=document.createElement('div');box.className='doc-reorder';if(!reorderEnabled){box.textContent='—';return box;}const grip=document.createElement('button');grip.type='button';grip.textContent='⠿';grip.className='doc-grip';grip.title='드래그하여 순서 변경';grip.setAttribute('aria-label','문서 순서 이동');grip.onpointerdown=e=>{if(e.button!==0||dragged)return;e.preventDefault();dragged=r.id;grip.setPointerCapture(e.pointerId);grip.classList.add('dragging');};
+ function target(e){const tr=document.elementFromPoint(e.clientX,e.clientY)?.closest('tr[data-doc-id]');return tr&&p.contains(tr)&&tr.dataset.docId!==r.id?tr:null;}
+ function clear(){p.querySelectorAll('.doc-drop-before,.doc-drop-after').forEach(el=>el.classList.remove('doc-drop-before','doc-drop-after'));}
+ grip.onpointermove=e=>{if(dragged!==r.id)return;clear();const tr=target(e);if(tr)tr.classList.add(e.clientY>tr.getBoundingClientRect().top+tr.offsetHeight/2?'doc-drop-after':'doc-drop-before');};
+ grip.onpointerup=e=>{if(dragged!==r.id)return;const tr=target(e);dragged=null;clear();grip.classList.remove('dragging');if(tr)run(()=>moveDocument(r.id,tr.dataset.docId,e.clientY>tr.getBoundingClientRect().top+tr.offsetHeight/2));};
+ grip.onpointercancel=grip.onlostpointercapture=()=>{dragged=null;clear();grip.classList.remove('dragging');};
+ const idx=visible.indexOf(r);const up=button('↑',()=>moveDocument(r.id,visible[idx-1].id));const down=button('↓',()=>moveDocument(r.id,visible[idx+1].id,true));up.disabled=idx===0;down.disabled=idx===visible.length-1;box.append(grip,up,down);return box;}
  const p=panel('DOCUMENT MANAGEMENT');
  p.append(button('+ 문서 등록',()=>documentEditor(null,players)),button('엑셀 일괄 등록',()=>openImport('documents')));
- const hint=document.createElement('p');hint.className='muted';hint.textContent=reorderEnabled?'⠿ 손잡이를 끌어 문서 순서를 변경하세요. 변경 즉시 저장됩니다.':'순서 변경은 전체 DAY 목록에서 가능합니다.';p.append(hint);
+ const hint=document.createElement('p');hint.className='muted';hint.textContent=reorderEnabled?'⠿ 손잡이를 끌어 문서 순서를 변경하세요. 변경 즉시 저장됩니다.':'이동할 문서가 두 개 이상 필요합니다.';p.append(hint);
  grid(p,visible,[[catalogDeleteControls(p,'documents',visible),'선택'],[handle,'순서'],['document_code','번호'],['title','제목'],['security_level','등급'],['visibility','공개 방식'],['access_type','권한 유지'],['unlocked_count','영구 해금'],['is_active','활성']],(r,td)=>{
  td.append(button('수정',()=>documentEditor(r,players)),button('권한 초기화',async()=>{
  const root=$('editbody');root.replaceChildren();const h=document.createElement('h2');h.textContent=r.title+' / 권한 초기화';root.append(h);const sel=document.createElement('select');sel.add(new Option('전체 연구원',''));for(const u of players)sel.add(new Option(u.player_name,u.user_id));root.append(sel,button('초기화',async()=>{if(!confirm('영구 열람 권한을 초기화할까요? 현재 조건을 충족하면 다시 해금됩니다.'))return;const result=await rpc('admin_reset_document_access',{p_document_id:r.id,p_user_id:sel.value||null});$('editor').close();toast(result.reset_count+'건 초기화');await render()},'danger'));$('editor').showModal();
  }),button('삭제',async()=>{if(!confirm('문서와 영구 열람 권한을 삭제할까요?'))return;await query(table('documents').delete().eq('id',r.id));if(r.image_path){const {error}=await db.storage.from('rt-documents').remove([r.image_path]);if(error)toast('문서 삭제 완료 · 이미지 삭제 실패')}await render()},'danger'));
  });
- if(reorderEnabled) p.querySelectorAll('tbody tr').forEach((tr,index)=>{const id=visible[index].id;tr.ondragover=e=>{if(!dragged||dragged===id)return;e.preventDefault();e.dataTransfer.dropEffect='move';tr.classList.add('doc-drop')};tr.ondragleave=e=>{if(!tr.contains(e.relatedTarget))tr.classList.remove('doc-drop')};tr.ondrop=e=>{e.preventDefault();tr.classList.remove('doc-drop');const from=dragged;dragged=null;if(from)run(()=>moveDocument(from,id,e.clientY>tr.getBoundingClientRect().top+tr.getBoundingClientRect().height/2))};});
+ p.querySelectorAll('tbody tr').forEach((tr,index)=>{tr.dataset.docId=visible[index].id;});
 }
 function documentEditor(row,players){
  const root=$('editbody');root.replaceChildren();const h=document.createElement('h2');h.textContent=row?'문서 수정':'문서 등록';root.append(h);
