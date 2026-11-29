@@ -42,3 +42,4 @@
 .inv-horizontal .inv-result p{max-width: min(850px,80vw);white-space:pre-wrap}
 
 .item-search{display:block;width:min(100%,360px);margin:10px 0}.tablewrap tr[hidden]{display:none!important}
+.schedule-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;padding:12px;border:1px solid #555}.schedule-controls p{flex-basis:100%;margin:0}
