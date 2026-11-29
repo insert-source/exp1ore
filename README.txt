@@ -6,3 +6,8 @@ RESEARCH TERMINAL V19 — V18 업로드본 기반
 5. 침식률은 기존 10/30/60/90% 단계 유지, 동화율은 20/40/60/80/100% 단계 추가.
 6. 관리자 이름 변경 UI는 원본에 없으며 로그인 이름과의 연동을 확인할 수 없어 추가하지 않았습니다. SQL은 관리자 변경을 허용합니다.
 7. JS 문법 검사 완료. 실제 Supabase 연결 및 SQL 실행 테스트는 미실시.
+
+V20: strengthened erosion palette, map background, panel borders, and independent assimilation scanlines. CSS only; no new SQL.
+
+V22: run location-badges.sql BEFORE replacing JS/CSS. Map badges on both pages. Existing config.js unchanged.
+V23: import confirmation always visible; validation status shown inline.

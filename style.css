@@ -77,3 +77,9 @@ body[data-assimilation="5"] #app::before{animation-duration:3.5s;background:line
 body:is([data-assimilation="4"],[data-assimilation="5"]) #app h2{animation:rt-heading-break 5s linear infinite}
 @keyframes rt-heading-break{0%,70%,100%{text-shadow:1px 0 #b16b9d,-1px 0 #568b9c;transform:none}74%,84%{text-shadow:7px 0 #d28ab8,-7px 0 #70b8c8;transform:translateX(4px) skewX(-8deg)}79%,89%{text-shadow:-5px 0 #d28ab8,5px 0 #70b8c8;transform:translateX(-3px) skewX(6deg)}94%{transform:none}}
 @media(prefers-reduced-motion:reduce){#app::before{animation:none!important;opacity:0!important}#app h2{animation:none!important}}
+/* Location condition badges */
+.node{overflow:visible}
+.node .condition-badges{position:absolute;bottom:100%;left:50%;transform:translate(-50%,-5px);display:flex;gap:4px;pointer-events:none;line-height:1}
+.node .condition-badge{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border:1px solid currentColor;border-radius:4px;background:#20232b;font-size:12px;font-weight:700;text-shadow:none;box-shadow:0 0 5px #0008}
+.node .condition-badge.assimilation{color:#c8a8f4}
+.node .condition-badge.erosion{color:#ffa0a8}
