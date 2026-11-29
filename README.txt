@@ -23,3 +23,5 @@ V37: 기존 V36 적용 상태에서 v37.sql만 실행한 뒤 HTML/JS/CSS 교체.
 V38: V37 적용 후 v38.sql 실행. DAY SCHEDULE에서 DAY 1 시작일(KST)을 설정하면 7일 일정을 매일 자정 기준으로 덮어쓰고 수동 DAY를 해제합니다. 테스트 DAY 적용은 예약 시간만 무시하며 탐사 수동 차단은 유지합니다. 자동 일차 복귀로 테스트 종료. 시작일 재설정은 플레이어/조사/보상 기록을 초기화하지 않습니다. 시작 전 DAY 1 공개는 V37 규칙 유지, 자동 탐사는 시작 전 차단. 휴식일 탐사 허용 여부는 기존 탐사 수동 차단으로 관리. 실제 DB 실행 미검증.
 
 V40: 연구원 ENDING 탭 제거. 공개 엔딩은 접속마다 독립 팝업으로 표시. V39 SQL 적용 상태라면 추가 SQL 불필요. config.js 유지.
+
+V41: cinematic ending popup, branch-specific neon, centered typography. No new SQL. Keep config.js.
