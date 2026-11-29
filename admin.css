@@ -11,3 +11,5 @@
 
 .range-field{display:grid;gap:5px;min-width:0}.range-inputs{display:flex;align-items:center;gap:8px;white-space:nowrap}.range-inputs input{flex:1;min-width:0;width:0}.range-field small,.fields label small{display:block;color:var(--muted,#91a4a7);font-size:11px}.fields label[hidden]{display:none!important}
 .map-edit-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:12px}.map-edit-view{height:550px;overflow:hidden;touch-action:none;background-color:#121719;background-image:linear-gradient(#35464a44 1px,transparent 1px),linear-gradient(90deg,#35464a44 1px,transparent 1px);background-size:24px 24px;border:1px solid #35464a}.map-edit-layout button{margin:4px}.result-card textarea{min-height:130px}@media(max-width:800px){.map-edit-layout{grid-template-columns:1fr}.map-edit-view{height:380px}}
+
+.store-sort-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px;border-bottom:1px solid var(--line)}.store-sort-row span:nth-child(2){flex:1;min-width:160px}
