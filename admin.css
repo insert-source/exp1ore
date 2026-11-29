@@ -43,3 +43,5 @@
 
 .item-search{display:block;width:min(100%,360px);margin:10px 0}.tablewrap tr[hidden]{display:none!important}
 .schedule-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0;padding:12px;border:1px solid #555}.schedule-controls p{flex-basis:100%;margin:0}
+
+.doc-reorder{display:flex;align-items:center;gap:4px;white-space:nowrap}.doc-grip{cursor:grab;font-size:23px;padding:4px 8px;color:#83bcb5;user-select:none}.doc-grip:active{cursor:grabbing}.doc-reorder button{padding:3px 7px}.doc-drop{outline:2px solid #83bcb5;outline-offset:-2px}
