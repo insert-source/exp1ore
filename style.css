@@ -96,12 +96,11 @@ body:is([data-assimilation="4"],[data-assimilation="5"]) #app h2{animation:rt-he
 #finalEnding .ending-frame{position:relative;isolation:isolate;padding:clamp(28px,6vw,64px) clamp(18px,6vw,65px);}
 #finalEnding .ending-frame::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(var(--end-rgb),.035) 3px 4px);}
 #finalEnding .ending-kicker,#finalEnding .ending-footer{font:600 10px/1.8 monospace;letter-spacing:.28em;color:var(--end-accent);}
-#finalEnding .ending-banner{font:800 clamp(25px,6vw,52px)/1.15 system-ui,sans-serif;letter-spacing:.13em;margin:22px 0 12px;color:#fff;text-shadow:0 0 8px var(--end-accent),0 0 28px rgba(var(--end-rgb),.8);}
-#finalEnding .ending-number{font:600 13px/1.6 monospace;letter-spacing:.45em;color:var(--end-accent);text-shadow:0 0 12px var(--end-accent);}
+#finalEnding h2.ending-banner{font:800 clamp(25px,6vw,52px)/1.15 system-ui,sans-serif;letter-spacing:.07em;word-break:keep-all;overflow-wrap:anywhere;margin:22px 0 12px;color:#fff;text-shadow:0 0 8px var(--end-accent),0 0 28px rgba(var(--end-rgb),.8);}
+#finalEnding .ending-number{font:600 clamp(10px,2.5vw,13px)/1.6 monospace;letter-spacing:.22em;overflow-wrap:anywhere;color:var(--end-accent);text-shadow:0 0 12px var(--end-accent);}
 #finalEnding .ending-rule{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--end-accent);font-size:9px;margin:28px auto;max-width:520px;}
 #finalEnding .ending-rule::before,#finalEnding .ending-rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--end-accent));box-shadow:0 0 8px rgba(var(--end-rgb),.55);}
 #finalEnding .ending-rule::after{transform:rotate(180deg);}
-#finalEnding h2{font-size:clamp(22px,4vw,36px);font-weight:700;line-height:1.45;letter-spacing:.05em;color:#fff;overflow-wrap:anywhere;margin:0 0 26px;text-shadow:0 0 14px rgba(var(--end-rgb),.65);}
 #finalEnding .ending-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.15;font-size:clamp(13px,2.4vw,16px);max-width:620px;margin:0 auto;color:#dce7e8;text-align:center;}
 #closeEnding{display:block;margin:24px auto 0;min-width:150px;padding:11px 22px;border:1px solid var(--end-accent);border-radius:2px;background:rgba(var(--end-rgb),.07);color:var(--end-accent);letter-spacing:.15em;box-shadow:0 0 12px rgba(var(--end-rgb),.15);}
 #closeEnding:hover,#closeEnding:focus-visible{background:rgba(var(--end-rgb),.2);box-shadow:0 0 20px rgba(var(--end-rgb),.4);}

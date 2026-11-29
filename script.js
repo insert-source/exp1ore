@@ -90,7 +90,7 @@ let endingPolling=false, endingGeneration=0, endingSeen=null;
 const endingDialog=document.createElement('dialog');
 endingDialog.id='finalEnding';
 endingDialog.setAttribute('aria-labelledby','endingHeading');
-endingDialog.innerHTML='<div class="ending-frame"><div class="ending-kicker">NISS / FINAL REPORT</div><div class="ending-banner">FINAL ENDING</div><div class="ending-number"></div><div class="ending-rule" aria-hidden="true">◆</div><h2 id="endingHeading"></h2><div class="ending-content"></div><div class="ending-rule" aria-hidden="true">◆</div><div class="ending-footer">END OF RESEARCH</div><button type="button" id="closeEnding">기록 닫기</button></div>';
+endingDialog.innerHTML='<div class="ending-frame"><div class="ending-kicker">NISS / FINAL REPORT</div><h2 id="endingHeading" class="ending-banner"></h2><div class="ending-number"></div><div class="ending-rule" aria-hidden="true">◆</div><div class="ending-content"></div><div class="ending-rule" aria-hidden="true">◆</div><div class="ending-footer">END OF RESEARCH</div><button type="button" id="closeEnding">기록 닫기</button></div>';
 document.body.append(endingDialog);
 $('closeEnding').onclick=()=>endingDialog.close();
 function resetEndingState(){endingGeneration++;endingSeen=null;if(endingDialog.open)endingDialog.close();}
@@ -104,7 +104,7 @@ async function pollEnding(){
   const key=JSON.stringify([d.ending,d.title,d.content]);
   if(key===endingSeen)return;
   endingDialog.dataset.ending=d.ending;
-  endingDialog.querySelector('.ending-number').textContent=d.ending==='destroy'?'ENDING A':'ENDING B';
+  endingDialog.querySelector('.ending-number').textContent=d.ending==='destroy'?'THE SECOND DEATH OF GOD':'THE DAY AFTER GENESIS';
   $('endingHeading').textContent=d.title;
   endingDialog.querySelector('.ending-content').textContent=d.content;
   if(!endingDialog.open)endingDialog.showModal();
