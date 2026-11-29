@@ -30,3 +30,5 @@ body[data-erosion="4"] #erosionSignal{border-style:dashed}
 
 .move-blocked{opacity:.65;border-color:#77545a;color:#d49ba8}.move-blocked:hover{background:#302329;border-color:#b48c91}
 .stepper{display:inline-flex;align-items:center;gap:3px;flex-wrap:nowrap;max-width:100%}.stepper input[type=number]{width:76px!important;min-width:0;padding:5px;text-align:center;appearance:textfield}.stepper button{padding:4px 6px;min-width:25px;font-size:11px;white-space:nowrap}.stepper input::-webkit-inner-spin-button{appearance:none}.range-inputs{flex-wrap:wrap}
+
+.node{--node-glow:#83bcb5;border-color:var(--node-glow)}.node.current{--node-glow:#a0e2c8}.node.locked,.node.current.locked{--node-glow:#ff666f;color:#ffb4b8;border-color:var(--node-glow);box-shadow:none}.node.selected{border:2px solid var(--node-glow);outline:2px solid var(--node-glow);outline-offset:4px;box-shadow:0 0 12px var(--node-glow),0 0 25px var(--node-glow),inset 0 0 12px var(--node-glow);z-index:3}.lottery-clock #countdown{font-size:1.5rem;font-weight:bold;font-variant-numeric:tabular-nums}
