@@ -37,7 +37,7 @@ body:is([data-assimilation="1"],[data-assimilation="2"],[data-assimilation="3"],
 body:is([data-assimilation="2"],[data-assimilation="3"],[data-assimilation="4"],[data-assimilation="5"]) #app h2 {text-shadow:1px 0 #b16b9d,-1px 0 #568b9c}
 body:is([data-assimilation="3"],[data-assimilation="4"],[data-assimilation="5"]) #app .panel {outline:1px solid #a78bb43b;outline-offset:-3px}
 body:is([data-assimilation="4"],[data-assimilation="5"]) #app h2 {animation:rt-assimilation 7s infinite}
-body[data-assimilation="5"] #app .panel {background-image:repeating-linear-gradient(0deg,transparent 0 5px,#a78bb40b 5px 6px)}
+
 @keyframes rt-assimilation {0%,92%,100%{text-shadow:1px 0 #b16b9d,-1px 0 #568b9c} 95%{text-shadow:3px 0 #b16b9d,-3px 0 #568b9c}}
 @media(prefers-reduced-motion:reduce){#app h2{animation:none!important}}
 body[data-erosion="4"] #app .panel {background-image:radial-gradient(ellipse at top right,#8b355025,transparent 70%)}
@@ -106,3 +106,12 @@ body:is([data-assimilation="4"],[data-assimilation="5"]) #app h2{animation:rt-he
 #closeEnding:hover,#closeEnding:focus-visible{background:rgba(var(--end-rgb),.2);box-shadow:0 0 20px rgba(var(--end-rgb),.4);}
 @keyframes ending-arrive{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#finalEnding[open]{animation:none;}}
+
+/* V49: replace viewport-wide assimilation distortion with isolated fragments. */
+body[data-assimilation] #app::before,body[data-assimilation] #app::after{content:none!important;animation:none!important}
+body[data-assimilation] #app h2,body[data-assimilation] #app .panel{animation:none!important}
+body[data-assimilation="5"] #app .panel{outline-width:2px;outline-style:solid}
+#rt-fragments{position:fixed;inset:0;pointer-events:none;z-index:12;overflow:hidden;contain:strict}
+.rt-corrupt-fragment{position:absolute;display:block;overflow:hidden;white-space:nowrap;color:#e8c9ff;background:#211829;box-shadow:3px 0 #8b537f,-2px 0 #477e87;text-shadow:2px 0 #d77caf,-2px 0 #74c5cc;opacity:.9;transform:translateX(var(--rt-shift)) skewX(-9deg);animation:rt-local-tear .65s ease-out both}
+@keyframes rt-local-tear{0%{clip-path:inset(15% 0 35% 0);transform:translateX(var(--rt-shift)) skewX(-12deg)}45%{clip-path:inset(0 0 8% 0);transform:translateX(0) skewX(5deg)}100%{opacity:0;clip-path:inset(45% 0 10% 0)}}
+@media(prefers-reduced-motion:reduce){#rt-fragments{display:none!important}}
