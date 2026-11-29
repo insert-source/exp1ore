@@ -83,3 +83,5 @@ body:is([data-assimilation="4"],[data-assimilation="5"]) #app h2{animation:rt-he
 .node .condition-badge{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border:1px solid currentColor;border-radius:4px;background:#20232b;font-size:12px;font-weight:700;text-shadow:none;box-shadow:0 0 5px #0008}
 .node .condition-badge.assimilation{color:#c8a8f4}
 .node .condition-badge.erosion{color:#ffa0a8}
+
+.doc-badge{display:inline-block;margin-left:6px;background:#a43c49;color:white;border-radius:10px;padding:1px 6px;font-size:11px}.doc-row:has(.doc-state) .doc-state{font-weight:600}

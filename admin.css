@@ -40,3 +40,5 @@
 .inv-horizontal .inv-actions{display:flex;flex:none;gap:4px;align-items:center;position:sticky;right:0;background:var(--panel,#182024);padding:4px;z-index:1}
 .inv-horizontal .inv-actions button{white-space:nowrap}
 .inv-horizontal .inv-result p{max-width: min(850px,80vw);white-space:pre-wrap}
+
+.item-search{display:block;width:min(100%,360px);margin:10px 0}.tablewrap tr[hidden]{display:none!important}
