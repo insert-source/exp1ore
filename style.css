@@ -85,3 +85,5 @@ body:is([data-assimilation="4"],[data-assimilation="5"]) #app h2{animation:rt-he
 .node .condition-badge.erosion{color:#ffa0a8}
 
 .doc-badge{display:inline-block;margin-left:6px;background:#a43c49;color:white;border-radius:10px;padding:1px 6px;font-size:11px}.doc-row:has(.doc-state) .doc-state{font-weight:600}
+
+.ending-report p {white-space:pre-wrap;line-height:1.9;}
